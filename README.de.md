@@ -122,8 +122,22 @@ du sie weitergibst.
 
 ## Installation
 
-Einen fertigen Installer gibt es noch nicht. Um die App aus dem Quellcode zu
-starten, brauchst du:
+1. Lade die `.msi`-Datei aus dem [neuesten Release](../../releases/latest) herunter.
+2. Öffne sie und folge den Schritten. Du brauchst Windows 10 oder 11 (64 Bit) und
+   mindestens 8 GB RAM.
+
+Der Installer ist nicht signiert, deshalb warnt Windows möglicherweise vor dem
+Start. Auf der Release-Seite steht die SHA-256-Prüfsumme. Du kannst sie in
+PowerShell mit `Get-FileHash <Datei>` vergleichen.
+
+Die KI-Funktionen nutzen das Modell LaMa (rund 200 MB). Die App lädt es beim ersten
+Gebrauch einer dieser Funktionen von Hugging Face und kontrolliert es per
+Prüfsumme. Danach läuft alles offline. Die mit (Q) markierten Funktionen brauchen
+es nicht.
+
+### Aus dem Quellcode
+
+Du brauchst:
 
 - Windows 10 oder 11 und mindestens 8 GB RAM
 - Python 3.12
@@ -161,9 +175,7 @@ npm run tauri dev
 > wenn du fertig bist. Die gebaute App erzeugt bei jedem Start einen neuen
 > Schlüssel und lehnt Anfragen ohne ihn ab.
 
-Die KI-Funktionen nutzen das Modell LaMa (rund 200 MB). Es wird einmalig von
-Hugging Face geladen und per Prüfsumme kontrolliert. Danach läuft alles offline.
-Die mit (Q) markierten Funktionen brauchen es nicht.
+Das KI-Modell lässt sich auch vorab laden:
 
 ```powershell
 python -m backend.cli.model_download

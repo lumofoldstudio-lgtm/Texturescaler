@@ -120,7 +120,21 @@ before sharing it.
 
 ## Installation
 
-There is no ready-made installer yet. To run the app from source you need:
+1. Download the `.msi` file from the [latest release](../../releases/latest).
+2. Open it and follow the steps. You need Windows 10 or 11 (64-bit) and at least
+   8 GB of RAM.
+
+The installer is not signed, so Windows may warn you before it starts. The release
+page lists the SHA-256 checksum. You can compare it with
+`Get-FileHash <file>` in PowerShell.
+
+The AI functions use the LaMa model (about 200 MB). The app downloads it from
+Hugging Face the first time you use one of them and checks it against a checksum.
+After that, everything works offline. The functions marked (Q) do not need it.
+
+### From source
+
+You need:
 
 - Windows 10 or 11 and at least 8 GB of RAM
 - Python 3.12
@@ -157,9 +171,7 @@ npm run tauri dev
 > read or write files through it. Stop the backend when you are done. The built
 > app creates a new key at every start and rejects requests without it.
 
-The AI functions use the LaMa model (about 200 MB). It is downloaded once from
-Hugging Face and checked against a checksum. After that, everything works
-offline. The functions marked (Q) do not need it.
+You can also download the AI model in advance:
 
 ```powershell
 python -m backend.cli.model_download
