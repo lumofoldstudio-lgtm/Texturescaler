@@ -1,0 +1,128 @@
+/* Pictograms.module.css — Animationen für alle sieben Piktogramme.
+ *
+ * Keyframes sind ``:global`` markiert, weil Konsumenten sie aus Inline-
+ * Styles per Namen referenzieren (``style={{ animation: 'ts-rotate ...' }}``).
+ * Ohne ``:global`` würde CSS Modules den Keyframe-Namen modul-scopen
+ * und die Inline-Styles flüchten ins Leere.
+ *
+ * Reduced-Motion: Wenn der Nutzer ``prefers-reduced-motion: reduce``
+ * gesetzt hat, deaktivieren wir alle Animationen, ohne dass die
+ * Komponente das selbst wissen muss. Das ``.pikto``-Wrapper-Selektor
+ * matcht den Container in ``Pictograms.tsx`` (ModePikto-Wrapper).
+ */
+
+.pikto {
+  display: inline-block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pikto * {
+    animation: none !important;
+  }
+}
+
+/* === Loop-Keyframes (global, von Inline-Styles referenziert) ============ */
+
+:global(@keyframes ts-rotate) {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+:global(@keyframes ts-pulse-arrow) {
+  0%, 100% { transform: translateX(0); opacity: 0.85; }
+  50%      { transform: translateX(2px); opacity: 1; }
+}
+
+:global(@keyframes ts-wave-shift) {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50px); }
+}
+
+/* ts-fly-1 verwendet eine Custom-Property ``--ts-dest``, die pro
+ * Patch in Pictograms.tsx (Pikto2A) gesetzt wird. So braucht jede
+ * Patch-Instanz nicht ihre eigene Keyframe-Definition. */
+:global(@keyframes ts-fly-1) {
+  0%        { transform: translate(0,0); opacity: 0; }
+  10%       { opacity: 1; }
+  85%, 100% { transform: var(--ts-dest); opacity: 1; }
+}
+
+:global(@keyframes ts-fade-cross) {
+  0%, 30%   { opacity: 1; stroke-width: 2.5; }
+  70%, 100% { opacity: 0.2; stroke-width: 0.6; }
+}
+
+:global(@keyframes ts-brush-sweep) {
+  0%, 100% { transform: translate(-12px, -12px) rotate(-15deg); }
+  50%      { transform: translate(12px, 12px) rotate(15deg); }
+}
+
+:global(@keyframes ts-scissor-snip) {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  20%, 40%      { transform: rotate(-15deg); }
+}
+
+:global(@keyframes ts-zigzag-draw) {
+  0%        { stroke-dashoffset: 80; }
+  50%, 100% { stroke-dashoffset: 0; }
+}
+
+:global(@keyframes ts-wave-flow-right) {
+  from { transform: translateX(0); }
+  to   { transform: translateX(8px); }
+}
+:global(@keyframes ts-wave-flow-left) {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-8px); }
+}
+:global(@keyframes ts-wave-flow-down) {
+  from { transform: translateY(0); }
+  to   { transform: translateY(8px); }
+}
+:global(@keyframes ts-wave-flow-up) {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-8px); }
+}
+
+:global(@keyframes ts-arrow-spin) {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+:global(@keyframes ts-mirror-v-pulse) {
+  0%, 100% { transform: scaleX(1); }
+  50%      { transform: scaleX(0.45); }
+}
+:global(@keyframes ts-mirror-h-pulse) {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(0.45); }
+}
+
+/* Bibliothek — Auswahl-Highlight hüpft im Schlangen-Muster durchs 3×3-Raster. */
+:global(@keyframes ts-lib-scan) {
+  0%,   8%  { transform: translate(0px,   0px); }
+  11%,  19% { transform: translate(25px,  0px); }
+  22%,  30% { transform: translate(50px,  0px); }
+  33%,  41% { transform: translate(50px,  25px); }
+  44%,  52% { transform: translate(25px,  25px); }
+  55%,  63% { transform: translate(0px,   25px); }
+  66%,  74% { transform: translate(0px,   50px); }
+  77%,  85% { transform: translate(25px,  50px); }
+  88%, 100% { transform: translate(50px,  50px); }
+}
+
+/* Lücken füllen — Eck-Dreieck-Schraffur blendet gestaffelt ein/aus. */
+:global(@keyframes ts-fill-in) {
+  0%   { opacity: 0; }
+  20%  { opacity: 0.85; }
+  70%  { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* Lücken füllen — dezenter Rotations-Nudge des Mitte-Pfeils. */
+:global(@keyframes ts-fill-nudge) {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(18deg); }
+}

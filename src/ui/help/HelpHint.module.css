@@ -1,0 +1,122 @@
+/* HelpHint — kreisrundes "?"-Icon + Popover-Bubble.
+ *
+ * Token-getrieben (tokens.css). Trigger ist absichtlich klein und
+ * unaufdringlich, damit die "?"-Icons in dichten Layouts (Number-
+ * Inputs in einer Reihe, Modus-Tabs) nicht stören. Das Popover ist
+ * absolute positioniert und nutzt z-index 20, damit es über
+ * benachbarte Felder ragen darf.
+ */
+
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin: 0 var(--spacing-1);
+  line-height: 1;
+  transition: background 80ms ease, color 80ms ease, border-color 80ms ease;
+}
+
+.trigger:hover {
+  background: var(--bg-base);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.triggerOpen {
+  background: var(--accent);
+  color: var(--bg-base);
+  border-color: var(--accent);
+}
+
+.triggerCompact {
+  width: 16px;
+  height: 16px;
+  font-size: 11px;
+}
+
+.popover {
+  position: absolute;
+  z-index: 20;
+  min-width: 220px;
+  max-width: 320px;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-helper);
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  cursor: default;
+}
+
+.placement_bottom {
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.placement_top {
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.placement_right {
+  top: 50%;
+  left: calc(100% + 6px);
+  transform: translateY(-50%);
+}
+
+.placement_left {
+  top: 50%;
+  right: calc(100% + 6px);
+  transform: translateY(-50%);
+}
+
+.title {
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-active);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-1);
+}
+
+.body {
+  color: var(--text-secondary);
+}
+
+.body p {
+  margin: 0;
+}
+
+.body p + p {
+  margin-top: var(--spacing-1);
+}

@@ -1,0 +1,56 @@
+/* Kleine Crop-Vorschau in Schritt 2, klickbar zum Sprung in Schritt 1. */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  padding: var(--spacing-2);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.thumbBtn {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.thumbBtn:hover {
+  border-color: var(--accent-primary, #4aa3ff);
+}
+
+.thumb {
+  display: block;
+  background-color: var(--bg-base);
+  border-radius: 2px;
+}
+
+.meta {
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  padding: var(--spacing-2);
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  text-align: center;
+}

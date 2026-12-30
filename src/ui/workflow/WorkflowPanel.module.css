@@ -1,0 +1,53 @@
+/* Workflow-Panel-Container.
+ *
+ * Vertikale Stapelung der Sub-Komponenten (Status-Text, ProgressBar,
+ * Buttons) mit konsistentem spacing. Sub-Komponenten haben eigene
+ * .module.css für Button-/Progress-Styles. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-3);
+}
+
+.statusOk {
+  margin: 0;
+  font-size: var(--font-body);
+  color: var(--status-ok);
+}
+
+.statusError {
+  margin: 0;
+  font-size: var(--font-body);
+  color: var(--status-error);
+}
+
+.message {
+  margin: 0;
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+}
+
+/* Done-Zustand: Reset + Reroll nebeneinander statt gestapelt. ``rerollCancelButton`` übernimmt
+ * das gleiche Button-Layout wie die anderen Action-Buttons, lebt aber direkt im Panel (nicht in
+ * einer eigenen Komponente, weil er nur in dieser Sub-State-Kombination existiert). */
+.buttonRow {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.rerollCancelButton {
+  padding: var(--spacing-2) var(--spacing-3);
+  height: var(--input-height);
+  font-size: var(--font-body);
+  border-radius: var(--border-radius-input);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.rerollCancelButton:hover:not(:disabled) {
+  background: var(--bg-base);
+  border-color: var(--accent);
+}

@@ -1,0 +1,45 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.coverage
+coverage.xml
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.import_linter_cache/
+*.egg-info/
+build/
+
+# Node
+node_modules/
+.vite/
+*.local
+tsconfig.tsbuildinfo
+
+# Rust, Tauri
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/
+
+# Ergebnisse
+dist/
+out/
+*.log
+_textureindex.json
+_textureindex.json.tmp
+_batchresume.json
+_batchresume.json.tmp
+_batchlog.txt
+
+# System, Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo

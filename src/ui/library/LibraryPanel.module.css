@@ -1,0 +1,1293 @@
+/* Library-Werkbank-Styles. */
+
+.libraryPanel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: var(--spacing-3);
+}
+
+.libraryToolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+}
+
+.libraryEmpty {
+  margin: var(--spacing-6) auto;
+  padding: var(--spacing-4);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Leerzustand mit großer Start-Kachel: füllt den Body unter der
+ * Toolbar, die Kachel zentriert sich darin. */
+.libraryEmptyTile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  flex: 1;
+  min-height: 0;
+}
+
+/* Spaltenbreiten werden inline gesetzt (LibraryWorkbench), der Splitter sitzt als eigene mittlere
+ * Spalte zwischen Grid und Detail. Kein ``gap`` mehr: der Divider liefert den visuellen Abstand
+ * selbst. */
+.libraryBody {
+  display: grid;
+  grid-template-columns: minmax(216px, 1fr) 10px 480px;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+
+.libraryGridColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  overflow: hidden;
+}
+
+.libraryDetailColumn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  overflow: auto;
+}
+
+/* Splitter zwischen Grid und Detail. Schmale, ganzhohe Greifzone mit col-resize-Cursor; der
+ * sichtbare 2-px-Strich liegt mittig (::before). */
+.libraryDivider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.libraryDivider::before {
+  content: '';
+  width: 2px;
+  height: 100%;
+  background: var(--border-subtle);
+  border-radius: 1px;
+  transition: background 120ms ease-out;
+}
+
+.libraryDivider:hover::before {
+  background: var(--accent);
+}
+
+/* Collapse-Chevron: kleiner runder Knopf mittig auf dem Splitter. */
+.libraryDividerCollapse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.libraryDividerCollapse:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.libraryStatus {
+  padding: var(--spacing-2);
+  color: var(--text-secondary);
+}
+
+.libraryStatusError {
+  padding: var(--spacing-2);
+  color: var(--accent);
+}
+
+/* --- FolderPicker --- */
+.folderPicker {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+  /* Kein ``width: 100%`` im Toolbar-Fall: sonst spannt der FolderPicker
+   * die gesamte Flex-Toolbar und drängt SearchToggle/DuplicateToggle an
+   * den rechten Rand (der ``toolbarSpacer`` käme nie zum Zug). Die
+   * Stacked-Variante (Leerzustand) setzt unten ohnehin ``width: auto``. */
+}
+
+.folderPickerButton {
+  height: var(--input-height);
+  padding: var(--spacing-1) var(--spacing-3);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.folderPickerButton:hover {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+}
+
+.folderPickerInput {
+  height: var(--input-height);
+  padding: 0 var(--spacing-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-width: 240px;
+}
+
+.folderPickerCurrent {
+  color: var(--text-secondary);
+  font-family: monospace;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 320px;
+  white-space: nowrap;
+}
+
+.folderPickerStacked {
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+}
+
+/* Start-Kachel: prominenter orangener Call-to-Action mit fettem weissem
+ * Text, während die Toolbar-Variante (Basis-Regel) neutral grau bleibt.
+ * Breitere Polsterung, damit der zentrierte Button im Leerzustand genug
+ * Gewicht hat. */
+.folderPickerStacked .folderPickerButton {
+  background: var(--accent);
+  color: var(--bg-base);
+  border: none;
+  font-weight: 700;
+  padding: 0 var(--spacing-4, 20px);
+}
+
+.folderPickerStacked .folderPickerButton:hover {
+  background: var(--accent-hover);
+}
+
+.folderPickerStacked .folderPickerRecent {
+  justify-content: center;
+}
+
+.folderPickerRecent {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  flex-wrap: wrap;
+}
+
+.folderPickerRecentLabel {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.folderPickerRecentItem {
+  height: 24px;
+  padding: 0 var(--spacing-2);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: monospace;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Toolbar-Toggles --- */
+.toolbarSpacer {
+  flex: 1;
+}
+
+.toolbarToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  height: var(--input-height);
+  padding: 0 var(--spacing-2);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.toolbarToggle:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.toolbarToggle:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.toolbarToggleActive {
+  background: var(--accent);
+  color: var(--bg-base);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.toolbarToggleLabel {
+  white-space: nowrap;
+}
+
+.toggleIcon {
+  flex-shrink: 0;
+  display: block;
+}
+
+/* DuplicateToggle: Toggle + Caret in einem visuellen Block. */
+.toolbarToggleGroup {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+.toolbarToggleGroup .toolbarToggle {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right-width: 0;
+}
+
+.toolbarToggleCaret {
+  height: var(--input-height);
+  padding: 0 var(--spacing-2);
+  background: var(--bg-base);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  border-left: 1px solid var(--border-subtle);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: var(--border-radius-input);
+  border-bottom-right-radius: var(--border-radius-input);
+  cursor: pointer;
+}
+
+.toolbarToggleCaret:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.toolbarToggleCaret:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.strictnessPopover {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  padding: var(--spacing-1);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.strictnessHeader {
+  padding: var(--spacing-1) var(--spacing-2);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.strictnessOption {
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  padding: var(--spacing-1) var(--spacing-2);
+  cursor: pointer;
+  border-radius: var(--border-radius-input);
+  font-size: 13px;
+}
+
+.strictnessOption:hover {
+  background: var(--bg-elevated);
+}
+
+.strictnessOptionActive {
+  background: var(--accent);
+  color: var(--bg-base);
+  font-weight: 600;
+}
+
+/* --- Grid --- */
+.gridWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.gridSortHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1) var(--spacing-2);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sortButton {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-input);
+  height: 24px;
+  padding: 0 var(--spacing-2);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.sortButtonActive {
+  background: var(--bg-base);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+/* Density-Gruppe schiebt sich per ``margin-left: auto`` nach rechts; der Eintrag-Zähler folgt
+ * direkt dahinter (daher hier kein ``auto`` mehr). */
+.gridDensity {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.gridDensityLabel {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin-right: var(--spacing-1);
+}
+
+.gridCount {
+  margin-left: var(--spacing-3);
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.gridContainer {
+  flex: 1;
+  overflow-y: auto;
+  position: relative;
+  background: var(--bg-base);
+}
+
+.gridVirtualContainer {
+  position: relative;
+}
+
+.gridRows {
+  display: grid;
+  grid-template-columns: repeat(4, 200px);
+  gap: 8px;
+  padding: 8px;
+}
+
+/* Row-Stack-Pfad: Divider und Member-Reihen wechseln sich ab, deswegen kein Single-Grid mehr,
+ * sondern ein vertikaler Flex-Stack mit Member-Reihen, die intern wieder als 4-Spalten-Grid
+ * gerendert sind. Jede Reihe ist exakt ROW_HEIGHT (208 px) hoch. */
+.gridRowsStack {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  gap: 0;
+}
+
+/* Spaltenzahl und Reihenhöhe kommen als CSS-Variablen vom ``.gridRowsStack`` (in
+ * ThumbnailGrid.tsx gesetzt). ``minmax(0, 1fr)`` lässt die Kacheln die Breite gleichmäßig
+ * füllen (statt fixe 200 px), ohne dass ein zu breites Bild die Spalte sprengt. Fallback 4 / 208
+ * px. */
+.gridMembersRow {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 4), minmax(0, 1fr));
+  gap: 8px;
+  height: var(--row-height, 208px);
+  align-content: start;
+}
+
+.gridEmpty {
+  padding: var(--spacing-6);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* --- Cell --- */
+/* Zelle füllt ihre Grid-Spur (1fr) und bleibt quadratisch (aspect-ratio). Vorher fix 200×200 px. */
+.cell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--border-radius-input);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cellSelected {
+  border-color: var(--accent);
+}
+
+.cellCompare {
+  outline: 2px dashed var(--accent);
+  outline-offset: -4px;
+}
+
+.cellError {
+  opacity: 0.4;
+}
+
+.cellThumb {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+  user-select: none;
+}
+
+.cellLabel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2px 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cellErrorBadge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: var(--accent);
+  color: var(--bg-base);
+  padding: 2px 4px;
+  font-size: 11px;
+  border-radius: 2px;
+}
+
+/* Highlight-Border über box-shadow, damit beide Werkzeuge gleichzeitig sichtbar bleiben können
+ * (innen Search, außen Cluster). Komma-getrennte Shadows sind additiv. */
+.cellSearchHit {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.cellClusterMember {
+  box-shadow: 0 0 0 3px var(--cluster-accent);
+}
+
+.cellSearchHit.cellClusterMember {
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    0 0 0 3px var(--cluster-accent);
+}
+
+.cellBadgeStack {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.scoreBadge {
+  padding: 1px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 8px;
+  color: var(--bg-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreBadgeSearch {
+  background: var(--accent);
+}
+
+.scoreBadgeCluster {
+  background: var(--cluster-accent);
+}
+
+/* ClusterDivider --- */
+/* Divider muss exakt so hoch sein wie eine Member-Reihe, damit ``computeVisibleWindow`` mit
+ * konstanter Reihenhöhe rechnet. Daher dieselbe ``--row-height``-Variable wie ``.gridMembersRow``
+ * (Fallback 208 px). */
+.clusterDivider {
+  display: flex;
+  align-items: center;
+  height: var(--row-height, 208px);
+  padding: 0 var(--spacing-2);
+  color: var(--text-primary);
+  border-top: 1px solid var(--cluster-accent);
+  background: var(--bg-elevated);
+}
+
+.clusterDividerLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cluster-accent);
+}
+
+/* IndexProgressToast --- */
+.indexToast {
+  position: fixed;
+  bottom: var(--spacing-3);
+  right: var(--spacing-3);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  width: 320px;
+  padding: var(--spacing-3);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  font-size: 13px;
+}
+
+.indexToastHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.indexToastCounter {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.indexToastBar {
+  width: 100%;
+  height: 6px;
+  background: var(--bg-elevated);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.indexToastBarFill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 120ms ease-out;
+}
+
+.indexToastFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.indexToastPhase {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.indexToastCancel {
+  height: 24px;
+  padding: 0 var(--spacing-2);
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.indexToastCancel:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.indexToastCancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --- DetailPane --- */
+.detailPane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3);
+  height: 100%;
+  min-height: 0;
+}
+
+.detailEmpty {
+  margin: auto;
+  color: var(--text-secondary);
+}
+
+.detailHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.detailHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex-shrink: 0;
+}
+
+/* Dateiname + Roh-Metadaten sitzen zusammen links in der Kopfzeile, Baseline-buendig auf EINER
+ * Zeile. */
+.detailHeaderLeft {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-3);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.detailFilename {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Roh-Metadaten-Zeile (Pixelmasse · Dateigröße · Format). Bewusst eine eigene Zeile UNTER dem
+ * Header. */
+.detailMetaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Trenner zwischen den Metadaten-Items (CSS statt Markup-Punkt). */
+.detailMetaItem:not(:first-child)::before {
+  content: '·';
+  margin-right: var(--spacing-2);
+  color: var(--border-subtle);
+}
+
+/* Pixelmasse vor dem Bild-Load: dezenter Platzhalter. */
+.detailMetaPlaceholder {
+  opacity: 0.6;
+}
+
+.detailPreviewWrap {
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Kleiner Sicherheitspuffer, damit die (schwarze) Textur-Bühne nicht direkt am Rahmen klebt,
+   * sondern ein paar Pixel Luft lässt. */
+  padding: var(--spacing-1);
+  /* Definite Höhe per Flex (statt content-getrieben): nimmt den freien Platz zwischen Header und
+   * PrepZone, gedeckelt auf 60vh. So misst der ResizeObserver in DetailPane.tsx eine stabile, vom
+   * Bühnen-Inhalt unabhängige Box — keine Zirkularität, kein Höhen-Konflikt mit der (jetzt
+   * px-genau gesetzten) Bühne mehr. ``min-height:0`` erlaubt das Schrumpfen, wenn die
+   * KI-Steuerzeile darunter erscheint. Vorher hart 360 px; wächst nun mit Pane/Fensterhoehe. */
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: 60vh;
+}
+
+.detailPreview {
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* User-Zoom/Pan-Schicht. Liegt zwischen dem (gemessenen) ``detailPreviewWrap`` und der
+ * Rotations-Bühne und trägt die **äußere** Nutzer-Transform (translate(pan) scale(zoom)) über
+ * der bestehenden contain-/Rotations-Skalierung. Füllt die Content-Box des Wraps und zentriert
+ * die Bühne — bei zoom=1/pan=0 also pixelgleich zum Stand. ``transform-origin: 0 0`` ist wichtig:
+ * die Fokuspunkt-Mathematik (``zoomAtPoint``) rechnet mit ``container_px = pan + image_px * zoom``
+ * ab der oberen linken Ecke. */
+.detailPreviewZoomLayer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Greifbar, sobald über die contain-Ansicht hinaus gezoomt ist. */
+.detailPreviewZoomLayerPannable {
+  cursor: grab;
+}
+
+.detailPreviewZoomLayerGrabbing {
+  cursor: grabbing;
+}
+
+/* Rotations-Bühne für die Live-Vorschau im DetailPane. Schwarzer Hintergrund, ``overflow:
+ * hidden`` damit der rotierte Bild-Rahmen nicht über die Bühne hinausragt.
+ *
+ * Das ``aspect-ratio`` wird inline aus (Quell-Aspect × Rotation)
+ * berechnet (DetailPane.tsx → ``rotatedBoxAspect``), damit der Rahmen
+ * exakt die Bounding-Box der rotierten Textur umschliesst. Daher KEIN
+ * ``width: 100%`` — sonst zwingt die volle Breite die Stage in ein
+ * falsches Aspect-Verhältnis und es bleibt horizontaler Leerraum. */
+.detailPreviewRotateStage {
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  /* Siehe .detailPreviewWrap: wächst mit Pane/Fensterhoehe. */
+  max-height: 60vh;
+  /* Anker für das absolut positionierte Crop-Overlay. */
+  position: relative;
+}
+
+/* Rotations-Gradskala-Overlay: unteres Band über der Bühne. Nur die Skala-Leiste fängt die Maus
+   (``pointer-events: auto``), der Rest des Bandes ist durchlässig. Der Aufrufer blendet es bei
+   aktivem Crop aus. */
+.rotationScaleOverlay {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.rotationScaleTrack {
+  position: relative;
+  width: 100%;
+  height: 26px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--border-radius-input, 4px);
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+
+.rotationScaleTrack:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Tick: kurzer Strich am unteren Rand der Leiste, mittig auf der Position. */
+.rotationScaleTick {
+  position: absolute;
+  bottom: 4px;
+  width: 1px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.45);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* 0°-Tick betont (länger, voll deckend). */
+.rotationScaleTickZero {
+  height: 13px;
+  width: 2px;
+  background: #fff;
+}
+
+/* Vertikaler Daumen. */
+.rotationScaleThumb {
+  position: absolute;
+  bottom: 2px;
+  width: 2px;
+  height: 22px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+/* Grad-Anzeige über dem Daumen. */
+.rotationScaleReadout {
+  position: absolute;
+  bottom: 28px;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: 3px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* Crop-Overlay über der Rotations-Bühne. Deckt die ganze Bühne (= post-Transform-Bounding-Box);
+ * die Kinder positionieren sich in px relativ dazu. Container selbst fängt keine Maus-Events (nur
+ * die Rahmen-Fläche + Handles tun das), damit ein Doppelklick daneben weiter den
+ * Systembildbetrachter öffnet. */
+.cropOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cropDim {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.cropRect {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--accent, #4af);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  cursor: move;
+  pointer-events: auto;
+}
+
+/* Crop-Griffe im Windows-Fotoanzeige-Stil. Das Div ist nur die transparente Hit-Zone (16 px, >=
+   der früheren 12 px → gleich gut greifbar), zentriert auf den Eck-/Kantenpunkt. Die sichtbare
+   Markierung (weißer L-Winkel an Ecken, kurzer Strich an Kantenmitten) zeichnet ein
+   Pseudo-Element; Orientierung pro Griff via ``data-handle``. */
+.cropHandle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  margin-top: -8px;
+  background: transparent;
+  pointer-events: auto;
+}
+
+/* Ecke = L-Winkel: Vertex auf dem Eckpunkt (= Box-Mitte 8/8), zwei dicke
+   weiße Arme entlang der beiden anliegenden Rahmenkanten nach innen. Pro
+   Ecke das innen liegende Border-Paar; leichter Schlagschatten für Kontrast
+   auf hellen Texturen. */
+.cropHandleCorner::before {
+  content: '';
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.7));
+}
+.cropHandleCorner[data-handle='nw']::before {
+  top: 8px;
+  left: 8px;
+  border-top: 3px solid #fff;
+  border-left: 3px solid #fff;
+}
+.cropHandleCorner[data-handle='ne']::before {
+  top: 8px;
+  right: 8px;
+  border-top: 3px solid #fff;
+  border-right: 3px solid #fff;
+}
+.cropHandleCorner[data-handle='sw']::before {
+  bottom: 8px;
+  left: 8px;
+  border-bottom: 3px solid #fff;
+  border-left: 3px solid #fff;
+}
+.cropHandleCorner[data-handle='se']::before {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 3px solid #fff;
+  border-right: 3px solid #fff;
+}
+
+/* Kantenmitte = kurzer dicker weißer Strich in Kantenrichtung, mittig auf
+   der Kante. n/s waagerecht, e/w senkrecht. */
+.cropHandleEdge::before {
+  content: '';
+  position: absolute;
+  background: #fff;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.7));
+}
+.cropHandleEdge[data-handle='n']::before,
+.cropHandleEdge[data-handle='s']::before {
+  left: 3px;
+  right: 3px;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+}
+.cropHandleEdge[data-handle='e']::before,
+.cropHandleEdge[data-handle='w']::before {
+  top: 3px;
+  bottom: 3px;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+}
+
+/* KI-Vorschau-Button-Zeile unter dem Vorschau-Container. */
+.detailLamaPreviewRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+}
+
+.detailLamaPreviewError {
+  color: var(--text-error, #d33);
+  font-size: 12px;
+}
+
+/* „Ergebnis verwerfen"-Zeile unter der Prep-Zone. */
+.detailPrepActionsRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Nahtlos-Prüfung: quadratischer Container, der die 1024er-Vorschau
+ * per ``background-repeat: repeat`` als 2×2-Grid einblendet. Square ist
+ * Default für Sample-Texturen (60×60 cm); für nicht-quadratische
+ * Quellen werden die Kacheln gestaucht — Kompromiss, kein Bug. */
+.detailPreviewTiled {
+  /* Vorher fix 360×360; jetzt füllt die quadratische Tiling-Probe die verfügbare Breite (per
+   * Splitter veränderbar), bleibt quadratisch (aspect-ratio) und gedeckelt durch die max-height
+   * der Stage. */
+  width: 100%;
+  max-width: 60vh;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  display: block;
+}
+
+.detailPreviewPlaceholder {
+  padding: var(--spacing-6);
+  color: var(--text-secondary);
+}
+
+/* --- PrepZone --- */
+.prepZone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+}
+
+.prepHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.prepTitle {
+  font-weight: 600;
+}
+
+.prepUnsavedBadge {
+  background: var(--accent);
+  color: var(--bg-base);
+  padding: 2px 6px;
+  font-size: 11px;
+  border-radius: 2px;
+}
+
+.prepRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.prepLabel {
+  min-width: 80px;
+  font-size: 13px;
+}
+
+/* Kompaktes Inline-Label (Rotation) innerhalb der oberen Reihe, ohne die feste 80-px-Spalte der
+   Zeilen-Labels. */
+.prepInlineLabel {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Obere Reihe gleichmäßig über die Breite verteilen: Ausrichten · Ausricht-Buttons · Rotation ·
+   Zuschneiden mit gleichen Zwischenräumen. */
+.prepRowSpread {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+/* Rotation als zusammenhängende Einheit (Label · Eingabe · °), damit
+   space-between sie nicht auseinanderreisst. */
+.prepRotateGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  white-space: nowrap;
+}
+
+.prepSlider {
+  flex: 1;
+}
+
+.prepNumberInput {
+  width: 64px;
+  height: var(--input-height);
+  padding: 0 var(--spacing-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.prepUnit {
+  color: var(--text-secondary);
+}
+
+.prepHint {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* Eigenes flaches Bibliothek-Kontextmenü (an Cursor-Position). */
+.libraryContextMenu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 200px;
+  padding: 4px;
+  background: var(--bg-elevated, #1e1e1e);
+  border: 1px solid var(--border-subtle, #444);
+  border-radius: var(--border-radius-input, 4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.libraryContextMenuItem {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  text-align: left;
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  border-radius: 3px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.libraryContextMenuItem:hover,
+.libraryContextMenuItem:focus-visible {
+  background: var(--accent);
+  color: var(--bg-base);
+  outline: none;
+}
+
+/* Indeterminate Fortschritts-Balken für die Q-Füllung (B-B). Der Render ist ein einzelner
+   ``postPrep``-Aufruf ohne Phasen-Stream → kein ``value`` (Browser animiert die
+   Indeterminate-Variante selbst). Stil an die generische ProgressBar angelehnt. */
+.prepProgress {
+  width: 140px;
+  height: 8px;
+  border-radius: var(--border-radius-input);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  appearance: none;
+  -webkit-appearance: none;
+  overflow: hidden;
+}
+
+.prepProgress::-webkit-progress-bar {
+  background: var(--bg-elevated);
+  border-radius: var(--border-radius-input);
+}
+
+.prepProgress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.prepProgress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+.prepButton {
+  height: var(--input-height);
+  padding: 0 var(--spacing-3);
+  background: var(--accent);
+  color: var(--bg-base);
+  border: none;
+  border-radius: var(--border-radius-input);
+  cursor: pointer;
+}
+
+.prepButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.prepButtonGhost {
+  height: var(--input-height);
+  padding: 0 var(--spacing-3);
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  cursor: pointer;
+}
+
+.prepButtonGhost:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Verlustfreie Ausricht-Reihe (90°-Schritte + Spiegeln). */
+/* Nicht mehr ``flex: 1`` (die obere Reihe trägt jetzt zusätzlich Rotation + Zuschneiden); die
+   Ausricht-Buttons behalten ihre natürliche Breite, Zuschneiden wird per ``margin-left:auto``
+   nach rechts geschoben. */
+.prepAlignGroup {
+  display: flex;
+  gap: var(--spacing-1);
+}
+
+.prepAlignButton {
+  height: var(--input-height);
+  min-width: 44px;
+  padding: 0 var(--spacing-2);
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.prepAlignButton:hover {
+  border-color: var(--accent);
+}
+
+/* Aktiver Flip-Toggle hervorgehoben (gedrückt-Zustand). */
+.prepAlignButtonActive {
+  background: var(--accent);
+  color: var(--bg-base);
+  border-color: var(--accent);
+}
+
+/* Zwei Füll-Buttons (Q / KI) statt des Eck-Modus-Radios. Optik analog zur Ausricht-Reihe;
+   Aktiv-Zustand reuse prepAlignButtonActive. */
+.prepFillGroup {
+  display: flex;
+  flex: 1;
+  gap: var(--spacing-1);
+}
+
+.prepFillButton {
+  flex: 1;
+  height: var(--input-height);
+  padding: 0 var(--spacing-2);
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* Erbt currentColor (läuft im Button-Text-Ton mit). */
+.fillButtonIcon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  margin-right: 6px;
+  color: currentColor;
+}
+
+.prepFillButton:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.prepFillButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* --- ComparePane --- */
+.compareWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.compareHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.compareCloseButton {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  padding: var(--spacing-1) var(--spacing-2);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.compareLoading {
+  padding: var(--spacing-4);
+  color: var(--text-secondary);
+  text-align: center;
+}

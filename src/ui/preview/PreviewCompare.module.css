@@ -1,0 +1,96 @@
+/* Side-by-Side: Grid mit zwei gleichberechtigten Panes.
+ *
+ * ``1fr 1fr`` hält die Verteilung 50/50 — wichtig für den
+ * Vergleich. Im Fallback (Quelle fehlt) schaltet die Komponente auf
+ * ``gridSingle``, eine einzelne Spalte mit voller Breite.
+ *
+ * ``pointer-events: none`` an den ``<img>``: der Drag-Handler sitzt am Grid-Container; das Bild
+ * selbst soll keinen Browser-Drag-Selektor auslösen. */
+
+.grid,
+.gridSingle {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  display: grid;
+  gap: var(--spacing-1);
+  cursor: grab;
+}
+
+.grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.gridSingle {
+  grid-template-columns: 1fr;
+}
+
+.grid.grabbing,
+.gridSingle.grabbing {
+  cursor: grabbing;
+}
+
+.pane {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+}
+
+.paneLabel {
+  position: absolute;
+  top: var(--spacing-1);
+  left: var(--spacing-1);
+  z-index: 1;
+  padding: 2px var(--spacing-1);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* will-change nur während des aktiven Drags. */
+.image.active,
+.downloadImage.active {
+  will-change: transform;
+}
+
+/* Lazy-Download-Crossfade in der rechten Pane. Source-Pane hat keinen Crossfade (sourceObjectUrl
+ * ist ohnehin Original). Strukturell parallel zu PreviewCanvas. */
+.downloadImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.pane.downloadVisible .downloadImage {
+  opacity: 1;
+}
+
+.image.pixelated,
+.downloadImage.pixelated {
+  image-rendering: pixelated;
+}

@@ -1,0 +1,32 @@
+/* ComposerPanel Layout — 2-Schritt-Wizard.
+ *
+ * Container ist immer ein Flex-Col mit Header (Stepper) + step-spezifischem
+ * Inhalt. Workspace-Inhalt variiert je nach Schritt:
+ *   - 'crop'    → ComposerToolbar + ``canvasFull`` (CropCanvas in 1fr)
+ *   - 'preview' → ``previewPane`` */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  height: 100%;
+  min-height: 0;
+}
+
+.canvasFull {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Voll­breiter Vorschau-Pane (Ein-Pane-Layout „wie in der Bibliothek"). Die Pane selbst
+ * (MasterPreview) bringt Padding/Rahmen mit; hier nur das Flex-Wachstum. */
+.previewPane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}

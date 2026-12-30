@@ -1,0 +1,31 @@
+/* Reihe: Generieren-Knopf + "?"-HelpHint daneben. */
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+/* Generieren-Button — visuell analog ``composeButton`` im Composer
+ * (NAHTLOS-Knopf), damit die zwei Hauptaktionen der App optisch gleich
+ * gewichtet sind. */
+.button {
+  appearance: none;
+  padding: 8px 16px;
+  background: var(--accent-primary, #4aa3ff);
+  color: #fff;
+  border: 0;
+  border-radius: var(--border-radius-input);
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-active);
+  cursor: pointer;
+}
+
+.button:disabled {
+  background: var(--bg-disabled, #555);
+  color: var(--text-disabled, #aaa);
+  cursor: not-allowed;
+}
+
+.button:not(:disabled):hover {
+  filter: brightness(1.1);
+}

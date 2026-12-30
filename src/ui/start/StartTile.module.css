@@ -1,0 +1,111 @@
+/* Einheitliche Start-Kachel (Tokens, kein Tailwind).
+ *
+ * Füllt ihre Eltern-Fläche (Crop-Canvas-Viewport bzw. Generieren-
+ * Canvas) und zentriert Icon + Aufforderung + Button. Visuell an die
+ * DropZone-idle-Variante angelehnt (gestrichelte Border, Accent beim
+ * Drüberziehen), nur großzügiger dimensioniert.
+ */
+
+.tile {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-6, 32px);
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.hover {
+  border-color: var(--accent);
+  background: rgba(74, 122, 156, 0.1);
+  color: var(--text-primary);
+}
+
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.disabled .button {
+  pointer-events: none;
+}
+
+.icon {
+  font-size: 144px;
+  line-height: 1;
+  /* Blass-orange: Brand-Akzent (#e87722) mit reduzierter Deckkraft. */
+  color: rgba(232, 119, 34, 0.4);
+}
+
+/* Animiertes Modul-Piktogramm anstelle des Glyphs. Gleiche Größe und
+ * dieselbe gedimmte Brand-Farbe wie ``.icon`` — das Pikto zeichnet mit
+ * ``currentColor``, die Loop-Animation bleibt sichtbar. */
+.pikto {
+  /* 30 % größer als das Glyph-Format (144 px). */
+  width: 187px;
+  height: 187px;
+  color: rgba(232, 119, 34, 0.4);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-subtitle, 1.25rem);
+  font-weight: var(--font-weight-active);
+  color: var(--text-primary);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--font-body);
+  color: var(--text-secondary);
+}
+
+.button {
+  height: var(--input-height);
+  padding: 0 var(--spacing-4, 20px);
+  font-size: var(--font-body);
+  border: none;
+  border-radius: var(--border-radius-input);
+  background: var(--accent);
+  color: var(--bg-base);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.button:hover {
+  background: var(--accent-hover);
+}
+
+/* Generischer Aktionsbereich (z. B. Library-Ordner-Picker), zentriert. */
+.actionArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.formats {
+  margin: 0;
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--font-helper);
+  color: var(--status-error);
+}
+
+.input {
+  display: none;
+}

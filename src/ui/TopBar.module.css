@@ -1,0 +1,92 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: 0 var(--spacing-3);
+  height: 44px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont,
+               'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  user-select: none;
+  gap: 1px;
+}
+
+.brandTexture {
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.brandScaler {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Modus-Tab + "?"-HelpHint sitzen direkt nebeneinander; ohne diesen
+ * Container wandert das Popover beim Aufklappen außerhalb des
+ * Klick-Bereichs der Liste. */
+.tabItem {
+  display: inline-flex;
+  align-items: center;
+}
+
+.tab {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-input);
+  padding: var(--spacing-1) var(--spacing-3);
+  height: var(--input-height);
+  font-family: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont,
+               'Segoe UI', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.tab:hover:not(:disabled) {
+  background: var(--bg-base);
+  border-color: var(--border-subtle);
+}
+
+.tab:disabled {
+  color: var(--text-secondary);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.tabActive {
+  font-weight: 700;
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--bg-base);
+}
+
+/* Trennstrich zwischen Library-Säule und Verarbeitungs-Säulen. Höhe leicht kleiner als der Tab,
+ * damit der Strich optisch nicht „dominanter" als der Tab-Border wirkt. */
+.divider {
+  display: inline-block;
+  width: 1px;
+  height: 24px;
+  background: var(--border-subtle);
+  margin: 0 var(--spacing-2);
+}

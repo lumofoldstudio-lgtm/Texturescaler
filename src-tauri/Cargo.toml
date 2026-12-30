@@ -1,0 +1,25 @@
+[package]
+name = "texturescaler"
+version = "0.2.0"
+description = "TextureScaler Desktop-App (Tauri-Shell)"
+authors = ["Tom"]
+license = "AGPL-3.0-only"
+edition = "2021"
+rust-version = "1.94"
+# Wählt bei "cargo update" nur Pakete, die zu rust-version passen.
+resolver = "3"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+# Dateizugriff nur fuer ``$APPCONFIG/texturescaler/last_paths.json``.
+# ``capabilities/default.json`` begrenzt ihn auf diese Datei.
+tauri-plugin-fs = "2"
+# Native Dialoge und das Öffnen von Bildern, nur aus Rust benutzt (src/files.rs).
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"

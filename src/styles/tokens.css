@@ -1,0 +1,49 @@
+/*
+ * Design-Tokens für TextureScaler (Minimal-Insel).
+ *
+ * Werte folgen Schichtregeln, helle Grautöne, zwei Schriftgrößen, eine Schriftstärke).
+ */
+
+:root {
+  --accent: #e87722;
+  --accent-hover: #f08a3a;
+  /* Alias für ältere Komponenten, die ``var(--accent-primary, #4aa3ff)``
+   * schreiben (Stepper, Crop-Frame, Primary-Buttons). Mit dem Brand-Refresh
+   * ist das identisch zu ``--accent``; eigene Variable bleibt erhalten, um
+   * den Bestand kompatibel zu halten. */
+  --accent-primary: #e87722;
+  --text-primary: #1a1a1a;
+  --text-secondary: #6b6b6b;
+  --bg-base: #ffffff;
+  --bg-elevated: #f7f7f7;
+  --border-subtle: #e0e0e0;
+  --status-ok: #2d7a3d;
+  --status-error: #c44545;
+  --font-body: 14px;
+  --font-helper: 12px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 16px;
+  --spacing-4: 24px;
+
+  /* Form-Tokens für TopBar-Active-Tabs, Parameter-Panel, Input-Felder. Werte gemeinsam in
+   * Footer/TopBar/SideRail genutzt; Parameter-Panel-Felder ziehen sie ebenfalls. */
+  --font-weight-active: 500;
+  --spacing-form: 12px;
+  --input-height: 32px;
+  --border-radius-input: 4px;
+
+  /* Cluster-Akzentfarbe für den Duplikat-Modus. Kühles Magenta, bewusst kontrastiv zum
+   * Brand-Orange ``--accent``, damit ein Eintrag, der sowohl Search-Hit als auch Cluster-Mitglied
+   * ist, beide Highlights gleichzeitig zeigt (innere Search-Border + äußere Cluster-Border). Wenn
+   * das Brand-System später eine zweite semantische Farbe definiert, wandert der Wert dorthin. */
+  --cluster-accent: #8a3c8a;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: var(--font-body);
+  color: var(--text-primary);
+  background: var(--bg-base);
+}

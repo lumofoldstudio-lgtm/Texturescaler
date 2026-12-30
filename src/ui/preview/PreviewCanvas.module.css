@@ -1,0 +1,73 @@
+/* Canvas-Slot für das Vorschau-Bild.
+ *
+ * ``pointer-events: none`` auf dem Bild ist Absicht: sitzt der Drag-Handler am Container, nicht am
+ * Bild. Drag-Selektion durchs Bild (Browser-Default für ``<img>``) wäre störend. */
+
+.canvas {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  cursor: grab;
+}
+
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Will-change wird per Klasse nur während des aktiven Drags gesetzt. Permanent gesetzt würde es
+ * pro <img> einen Compositor-Layer reservieren und unnötig GPU-Speicher kosten. */
+.image.active,
+.downloadImage.active {
+  will-change: transform;
+}
+
+.canvas.grabbing {
+  cursor: grabbing;
+}
+
+/* Lazy-Download-Crossfade.
+ *
+ * Zweites <img> liegt absolute über dem ersten. Default-State
+ * (opacity 0, kein Pointer-Targeting). Sobald der Container die Klasse
+ * ``downloadVisible`` trägt (Faktor > 1.0 UND Download-PNG geladen),
+ * blendet die Opacity per 200ms-Transition auf 1. Das untere
+ * Preview-JPEG bleibt im DOM — Cache hält die Bytes, kein Re-Decode
+ * beim Zurückzoomen.
+ *
+ * ``image-rendering: pixelated`` greift ab Zoom > 100 %. Bei Quilting-
+ * Output ohne PBR will man Patch-Nähte als harte Kanten sehen, nicht
+ * weichgezeichnet. */
+.downloadImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.canvas.downloadVisible .downloadImage {
+  opacity: 1;
+}
+
+.image.pixelated,
+.downloadImage.pixelated {
+  image-rendering: pixelated;
+}

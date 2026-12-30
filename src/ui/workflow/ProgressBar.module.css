@@ -1,0 +1,46 @@
+/* ProgressBar-Styles.
+ *
+ * HTML5-``<progress>`` per ``appearance: none`` + Vendor-Pseudo-
+ * Elements neu gestylt — sonst zeigt Chromium den OS-Default
+ * (Win11: dunkles Hellblau), was nicht zu unserer Stahlblau-Palette
+ * passt.
+ *
+ * Indeterminate-Variante (kein ``value``-Attribut) wird automatisch
+ * vom Browser animiert; wir setzen nur die Container-Farben. */
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.output {
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--border-radius-input);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  appearance: none;
+  -webkit-appearance: none;
+  overflow: hidden;
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--bg-elevated);
+  border-radius: var(--border-radius-input);
+}
+
+.progress::-webkit-progress-value {
+  background: var(--accent);
+  transition: width 0.15s linear;
+}
+
+.progress::-moz-progress-bar {
+  background: var(--accent);
+}

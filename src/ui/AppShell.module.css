@@ -1,0 +1,104 @@
+/* Layout-Grid.
+ *
+ * Vier Zeilen: Header (TopBar) / Subheader / Main / Footer, eine Spalte.
+ * (Die SideRail-Spalte wurde entfernt — der Main füllt die volle Breite.) */
+.shell {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'header'
+    'subheader'
+    'main'
+    'footer';
+  height: 100vh;
+}
+
+.header {
+  grid-area: header;
+}
+
+.subheader {
+  grid-area: subheader;
+}
+
+.main {
+  grid-area: main;
+  padding: var(--spacing-4);
+  overflow: auto;
+}
+
+.footer {
+  grid-area: footer;
+}
+
+.pipelineSection {
+  max-width: 640px;
+}
+
+/* Generieren-(Q)-Layout: Parameter + Generieren-Knopf oben, darunter die
+ * zentrale Canvas-Zone (Start-Kachel im Leerzustand, Quell-Vorschau nach
+ * dem Laden). Spiegelt die Zwei-Zonen-Struktur der übrigen Module. */
+.generateLayout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.generateParams {
+  max-width: 640px;
+}
+
+.generateCanvas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  min-height: 320px;
+}
+
+.subTitle {
+  margin: 0 0 var(--spacing-2);
+  font-size: 16px;
+  font-weight: var(--font-weight-active);
+}
+
+.hint {
+  margin: var(--spacing-2) 0 0;
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+}
+
+/* Composer-Modus-Container.
+ *
+ * ``ComposerPanel`` füllt die volle Höhe; das WorkflowPanel-Overlay floatet rechts unten über
+ * dem Composer-Viewport, solange ein Job läuft oder ein Done-Zustand sichtbar ist.
+ *
+ * Verschoben nach ``bottom-right`` — dort sitzt der „Nähte verblenden"-Button im footerRow direkt
+ * daneben, semantisch konsistent (Job-Status + Job-Trigger gehören zusammen). */
+.composeContainer {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Library-Modus-Container. Füllt die volle Höhe (analog ``composeContainer``); ``LibraryPanel``
+ * selbst macht das interne Grid (Toolbar / Grid / Detail-Pane). */
+.libraryContainer {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+}
+
+.composeWorkflowOverlay {
+  position: absolute;
+  bottom: var(--spacing-3);
+  right: var(--spacing-3);
+  z-index: 5;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  padding: var(--spacing-2) var(--spacing-3);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  min-width: 240px;
+  max-width: 320px;
+}

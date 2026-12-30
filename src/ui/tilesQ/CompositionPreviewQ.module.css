@@ -1,0 +1,160 @@
+/* CompositionPreviewQ. 1:1-Kopie von CompositionPreview.module.css mit zusätzlicher
+ * .rerollBtn-Klasse für den Reroll-Button. */
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.imgWrap {
+  position: relative;
+  flex: 1;
+  min-height: 120px;
+  /* Flex + ``margin:auto`` am Bild zentriert das Komposit in beiden Achsen
+     und bleibt bei zoom > 1 voll scrollbar (auto-Margins fallen dann auf 0,
+     anders als justify/align-center, das den Anfang abschneiden würde). */
+  display: flex;
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  /* Scrollt bei zoom > 1 (1:1 zur KI-Vorschau). */
+  overflow: auto;
+}
+
+.img {
+  display: block;
+  margin: auto;
+  height: auto;
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+/* Fit-Modus: ganzes Komposit einpassen (Breite UND Höhe), egal ob Quer-
+   oder Hochformat. Kein Inline-``width`` — die contain-Begrenzung übernimmt
+   max-width/max-height. */
+.imgFit {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.badge {
+  position: absolute;
+  top: var(--spacing-2);
+  left: var(--spacing-2);
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: var(--font-helper);
+  border-radius: var(--border-radius-input);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+}
+
+.timestamp {
+  font-family: monospace;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+}
+
+/* Zoom-Controls 1:1 zur KI-CompositionPreview. */
+.zoomGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.zoomLabel {
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+}
+
+.zoomBtn {
+  appearance: none;
+  padding: 4px 10px;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  font-size: var(--font-body);
+  cursor: pointer;
+}
+
+.zoomBtn:not(:disabled):hover {
+  background: var(--bg-hover, rgba(255, 255, 255, 0.06));
+}
+
+.zoomBtn:disabled {
+  color: var(--text-disabled, #666);
+  cursor: not-allowed;
+}
+
+.zoomSlider {
+  width: 140px;
+}
+
+.zoomReadout {
+  font-size: var(--font-body);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+  text-align: right;
+}
+
+.downloadLink {
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-active);
+  color: var(--accent, #4aa3ff);
+  text-decoration: none;
+}
+
+.downloadLink:hover {
+  text-decoration: underline;
+}
+
+.rerollBtn {
+  appearance: none;
+  padding: 4px 10px;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  font-size: var(--font-body);
+  cursor: pointer;
+}
+
+.rerollBtn:hover:not(:disabled) {
+  background: var(--bg-hover, rgba(255, 255, 255, 0.06));
+}
+
+.rerollBtn:disabled {
+  color: var(--text-disabled, #666);
+  cursor: not-allowed;
+}

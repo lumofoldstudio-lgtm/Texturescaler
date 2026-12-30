@@ -1,0 +1,59 @@
+/* Subheader — schmale Leiste (56 px) unter der TopBar.
+ *
+ * Layout: 3 Spalten — Pikto (36×36, fix) + Titel/Beschreibung (1fr).
+ * Der ``text``-Container stackt Titel + Beschreibung vertikal mit
+ * minimalem Spacing; ``min-width: 0`` damit ``text-overflow: ellipsis``
+ * in der Beschreibung greift.
+ */
+
+.subheader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: 0 var(--spacing-3);
+  height: 56px;
+  background: var(--bg-base);
+  border-bottom: 1px solid var(--border-subtle);
+  min-width: 0;
+}
+
+.pikto {
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Statischer Library-Glyph (``▦``) statt animiertem SVG-Pikto. Sitzt im selben
+ * 36×36-``.pikto``-Wrapper und erbt dessen ``--accent``-Farbe; die Schriftgröße füllt die Box
+ * optisch wie die SVG-Piktos. */
+.glyph {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: var(--font-weight-active);
+  color: var(--text-primary);
+  letter-spacing: -0.005em;
+}
+
+.desc {
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

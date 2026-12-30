@@ -1,0 +1,132 @@
+/* DropZone-Styling.
+ *
+ * Drei Visual-States: idle (gestrichelte Border), hover (Accent
+ * gefüllt), filled (kompakte Status-Zeile mit Thumbnail). */
+
+.zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.zoneHover {
+  border-color: var(--accent);
+  background: rgba(74, 122, 156, 0.1);
+  color: var(--text-primary);
+}
+
+.zoneFilled {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  background: var(--bg-elevated);
+}
+
+.thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  background: var(--bg-base);
+}
+
+.fileInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  flex: 1;
+  min-width: 0;
+}
+
+.filename {
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-active);
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filemeta {
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+}
+
+.title {
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-active);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.hint {
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.error {
+  font-size: var(--font-helper);
+  color: var(--status-error);
+  margin: 0;
+}
+
+.fileInput {
+  display: none;
+}
+
+.button {
+  height: var(--input-height);
+  padding: 0 var(--spacing-3);
+  font-size: var(--font-body);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+}
+
+.linkButton {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  color: var(--accent-hover);
+}
+
+/* Form-Lock-Variante: greift während einer laufenden Generierung und entwertet die DropZone
+ * visuell. */
+.locked {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.locked .button,
+.locked .linkButton {
+  pointer-events: none;
+}

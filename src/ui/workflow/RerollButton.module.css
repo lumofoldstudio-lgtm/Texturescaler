@@ -1,0 +1,27 @@
+/* Reroll-Button-Styles (identisches Layout wie Generate/Cancel/Reset; eigene Datei der Konsistenz
+ * wegen). */
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.button {
+  padding: var(--spacing-2) var(--spacing-3);
+  height: var(--input-height);
+  font-size: var(--font-body);
+  border-radius: var(--border-radius-input);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--bg-base);
+  border-color: var(--accent);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

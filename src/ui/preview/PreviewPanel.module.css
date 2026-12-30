@@ -1,0 +1,164 @@
+/* Preview-Panel-Layout.
+ *
+ * Senkrechte Drei-Zeilen-Struktur: Toolbar, Canvas-Bereich (flex:1),
+ * Status. min-height hält die Komponente sichtbar auch bei kleinem
+ * Main-Bereich. Bei breitem Viewport wächst sie über die 640px-Grenze
+ * der ``pipelineSection`` hinaus — deshalb hängt das Panel als
+ * eigenes ``main``-Geschwister neben der section in AppShell. */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-3);
+  padding: var(--spacing-2);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  min-height: 480px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--spacing-1);
+}
+
+.zoomButtons {
+  display: flex;
+  gap: var(--spacing-1);
+  margin-left: auto;
+}
+
+.tabButton,
+.zoomButton {
+  appearance: none;
+  height: var(--input-height);
+  padding: 0 var(--spacing-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: var(--font-body);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.tabButton:hover,
+.zoomButton:hover {
+  border-color: var(--accent);
+}
+
+.tabButtonActive,
+.zoomButtonActive {
+  font-weight: var(--font-weight-active);
+  border-color: var(--accent);
+  background: var(--bg-base);
+}
+
+.canvasArea {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  display: flex;
+}
+
+/* Während ein Reroll-Sub-Job läuft, dimmt der Canvas leicht ab; das alte Done-Bild bleibt
+ * sichtbar, ein dezentes Overlay signalisiert dem User, dass ein neues Ergebnis unterwegs ist.
+ * PreviewPanel mountet bewusst nicht neu — sonst flackert die Vorschau und der User verliert
+ * seinen Zoom/Pan-State. */
+.canvasAreaDim > :not(.rerollOverlay) {
+  opacity: 0.6;
+  transition: opacity 120ms ease;
+}
+
+.rerollOverlay {
+  position: absolute;
+  top: var(--spacing-2);
+  right: var(--spacing-2);
+  padding: var(--spacing-1) var(--spacing-2);
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent);
+  border-radius: var(--border-radius-input);
+  font-size: var(--font-helper);
+  color: var(--text-primary);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.placeholder {
+  margin: auto;
+  color: var(--text-secondary);
+  font-size: var(--font-helper);
+}
+
+/* A/B-Achsen-Marker an den Kanten der Ergebnis-Vorschau (nur Einzel-Modus). A = Breite = obere
+ * Kante, B = Höhe = linke Kante (1:1 wie die TargetCmField-Inputs). Dezenter Chip über dem Bild,
+ * damit er auch über hellen Texturen lesbar bleibt; z-index unter dem Reroll-Overlay (z-index 2),
+ * pointer-events aus, damit Drag/Wheel auf dem Canvas ungestört bleiben. */
+.edgeLabel {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  font-size: var(--font-helper);
+  font-weight: var(--font-weight-active);
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  padding: 0 4px;
+  border-radius: var(--border-radius-input);
+}
+
+.edgeLabelTop {
+  composes: edgeLabel;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.edgeLabelLeft {
+  composes: edgeLabel;
+  top: 50%;
+  left: 2px;
+  transform: translateY(-50%);
+}
+
+.statusBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding-top: var(--spacing-1);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+}
+
+.statusItem {
+  white-space: nowrap;
+}
+
+.statusItem code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text-primary);
+}
+
+.statusHint {
+  color: var(--status-error);
+  white-space: nowrap;
+}
+
+.downloadLink {
+  margin-left: auto;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.downloadLink:hover {
+  text-decoration: underline;
+}

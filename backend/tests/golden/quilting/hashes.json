@@ -1,0 +1,27 @@
+{
+  "blobs_voronoi": {
+    "seed_1": "fcd5ca154e43f1c26e2510867ed4994435d152725c65a0b73c8ba196d5ea7778",
+    "seed_1337": "3b8cdbb8af3feb32af282bdca9f9624ce80ed8faebc25907bb1c640a68a6aba1",
+    "seed_42": "524b364765029edaeced7e769b36f0104331947559800c12e3769cf1783e8ed4"
+  },
+  "noise_perlin_coarse": {
+    "seed_1": "3eda3e31eb7b417eaf09a1470057ae1fdfe28af5fe6a683511d0037c7ec42b03",
+    "seed_1337": "1eeb2af02a73331b54d4e2cafcdf2c3e248b3ce0f37752ab4059283f3f095162",
+    "seed_42": "32daf788397fb3ed0bdbe4d8ed164490f5918a0facdca0cfb0def57e5e2c25f7"
+  },
+  "noise_perlin_fine": {
+    "seed_1": "4ed370f81768d2b37de6a8e20c1b4b149d62c79926de198ebebc328c39808fbd",
+    "seed_1337": "ab658bd911e5385a726469f815d1848d8962e600eca027b26d20d4a5b170426b",
+    "seed_42": "4d8fc314dda86108e9e54b8a7af4f7ecaad852fb17ebbba591fe82faa006c7b8"
+  },
+  "noise_speckle": {
+    "seed_1": "115f237351b4aef0658a2cf4080b5475acf9310e870dee54c7fa543bd3e88b19",
+    "seed_1337": "1f70fc963c67484e18defedf1dc5985d5512d2e0d4774f76e0ecc5c537433c49",
+    "seed_42": "c947e8b454ab92f33699965382dc23ecb0c753bee9e644468b0ad7182e6e1662"
+  },
+  "streaks_diagonal": {
+    "seed_1": "84bea4a277201d278eaab0807eccff279cefdf6430994077cf019bb731d65e49",
+    "seed_1337": "cf793f2618569fd8bd94860d576c51992aa5ca4351e6623908b538e2cc936cde",
+    "seed_42": "3dbf540011afd4a0c5d4b6bd9b1bea5a1c519a9c3f15830b8b320b466cabcc62"
+  }
+}

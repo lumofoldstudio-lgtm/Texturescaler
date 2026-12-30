@@ -1,0 +1,152 @@
+/* Parameter-Panel-Styling (Tokens, keine Hartwerte). */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-form);
+  max-width: 480px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.label {
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-active);
+  color: var(--text-primary);
+}
+
+/* Label + "?"-HelpHint nebeneinander — Default-Block-``<label>``
+ * würde den Trigger in die nächste Zeile drückeln. */
+.labelRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.helper {
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.errorText {
+  font-size: var(--font-helper);
+  color: var(--status-error);
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  gap: var(--spacing-2);
+  align-items: center;
+}
+
+.input,
+.select {
+  height: var(--input-height);
+  padding: 0 var(--spacing-2);
+  font-size: var(--font-body);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input.invalid {
+  border-color: var(--status-error);
+}
+
+.numberInput {
+  composes: input;
+  width: 96px;
+}
+
+.presetButton {
+  height: var(--input-height);
+  padding: 0 var(--spacing-2);
+  font-size: var(--font-body);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  background: var(--bg-elevated);
+  cursor: pointer;
+}
+
+.presetButton:hover {
+  border-color: var(--accent);
+}
+
+.presetButtonActive {
+  composes: presetButton;
+  border-color: var(--accent);
+  font-weight: var(--font-weight-active);
+  background: var(--bg-base);
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.aspectLock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  cursor: pointer;
+}
+
+.diceButton {
+  composes: presetButton;
+  width: var(--input-height);
+  padding: 0;
+  font-size: 16px;
+}
+
+.readonlyValue {
+  height: var(--input-height);
+  padding: 0 var(--spacing-2);
+  font-size: var(--font-body);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.times {
+  color: var(--text-secondary);
+}
+
+/* Spiegelt die Beschriftung in der SourcePreview, damit der User die Inputs visuell den
+ * Vorschau-Seiten zuordnen kann. Italic + tertiary color, damit es als Marker statt Wert wirkt. */
+.dimLabel {
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: var(--font-helper);
+  min-width: 0.8em;
+  text-align: center;
+}
+
+.subHint {
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  font-style: italic;
+  margin: 0;
+}

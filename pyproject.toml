@@ -1,0 +1,126 @@
+# Geprüfte Versionen mit Prüfsummen stehen in requirements/. Nach Änderungen an
+# den Abhängigkeiten mit uv (https://docs.astral.sh/uv/) neu erzeugen:
+#
+#   uv pip compile pyproject.toml --universal --python-version 3.12 --generate-hashes --extra ai -o requirements/runtime.txt
+#   uv pip compile pyproject.toml --universal --python-version 3.12 --generate-hashes --extra ai --extra dev -o requirements/dev.txt
+#
+# NumPy, OpenCV oder scikit-image nur zusammen mit den Golden-Tests anheben:
+# Sie bestimmen, ob gleicher Seed das gleiche Bild ergibt.
+
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "texturescaler"
+version = "0.2.0"
+description = "TextureScaler — Image-Quilting-Pipeline für nahtlose Großtexturen"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+authors = [{ name = "Tom" }]
+dependencies = [
+    "numpy>=2.0",
+    "pillow>=13.0",
+    "opencv-python>=4.9",
+    "pydantic>=2.6",
+    "tqdm>=4.66",
+    "imagehash>=4.3",
+    "scikit-image>=0.22",
+    "fastapi>=0.137",
+    "uvicorn[standard]>=0.30",
+    # Untergrenze wegen behobener Sicherheitslücken; FastAPI allein erlaubt ältere.
+    "starlette>=1.3.1",
+    "python-multipart>=0.0.31",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+    "import-linter>=2.0",
+    "hypothesis>=6.100",
+    "httpx>=0.27",
+    "pyinstaller>=6.0",
+]
+# KI-Funktionen (LaMa). Nur backend/utils/model_store.py lädt das Modell.
+ai = [
+    "huggingface_hub>=0.30",
+    "onnxruntime>=1.19",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*"]
+exclude = ["backend.tests*"]
+
+# --- Ruff (Formatter + Linter) -------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests dürfen lange Zeilen für Tabellen-Tests haben und keine Type-Hints.
+"backend/tests/**" = ["E501"]
+
+# --- Pytest --------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+addopts = "-q"
+markers = [
+    "bench: Smoke-Benchmark mit Wall-Clock-Schwelle (Default an, abschaltbar via -m 'not bench')",
+    "ai: Prüfung gegen die geladene LaMa-Pipeline (braucht das Modell)",
+]
+
+# --- Coverage ------------------------------------------------------------------
+[tool.coverage.run]
+source = ["backend"]
+omit = ["backend/tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+
+# --- import-linter (Schichtregeln) -------------------------------------------
+[tool.importlinter]
+root_packages = ["backend"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Schichten respektieren die Reihenfolge"
+type = "layers"
+layers = [
+    "backend.api | backend.cli",
+    "backend.core",
+    "backend.utils",
+]
+
+[[tool.importlinter.contracts]]
+name = "Core hat keine Server-Abhängigkeiten"
+type = "forbidden"
+source_modules = ["backend.core"]
+forbidden_modules = [
+    "fastapi",
+    "uvicorn",
+    "starlette",
+    "requests",
+    "httpx",
+]
+
+[[tool.importlinter.contracts]]
+name = "lama_filler bleibt frei von Modell-/Netz-IO"
+type = "forbidden"
+source_modules = ["backend.core.lama_filler"]
+forbidden_modules = [
+    "onnxruntime",
+    "huggingface_hub",
+    "optimum",
+    "torch",
+    "diffusers",
+]

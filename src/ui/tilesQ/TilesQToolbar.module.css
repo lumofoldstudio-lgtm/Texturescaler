@@ -1,0 +1,203 @@
+/* TilesQToolbar Layout.
+ *
+ * Basis 1:1 von TilesToolbar.module.css. Zusätzliche Klassen für Patch-Slider, Tolerance-Slider
+ * und Seed-Feld + Würfel-Button. */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fileLabel {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  gap: 4px;
+}
+
+.fileInput {
+  /* font-size: 0 kollabiert den nativen „Keine Datei ausgewählt"-Text
+   * bzw. den Dateinamen — beides wird ohnehin separat über .sampleName
+   * gezeigt. Nur der „Datei auswählen"-Button bleibt sichtbar. */
+  font-size: 0;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.fileInput::file-selector-button {
+  /* Button-Text wiederherstellen (erbt sonst font-size: 0). */
+  font-size: var(--font-helper);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.sampleName {
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+  gap: 4px;
+}
+
+/* Inline-Zeile für Label-Text + "?"-HelpHint innerhalb einer ``.field``-
+ * Gruppe. */
+.fieldLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.actionRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.numberInput {
+  width: 84px;
+  padding: 4px 8px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  color: var(--text-primary);
+  font-size: var(--font-body);
+}
+
+.seedInput {
+  width: 110px;
+  padding: 4px 8px;
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  color: var(--text-primary);
+  font-size: var(--font-body);
+}
+
+.seedRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.diceButton {
+  appearance: none;
+  padding: 4px 8px;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  font-size: var(--font-body);
+  cursor: pointer;
+}
+
+.diceButton:hover:not(:disabled) {
+  background: var(--bg-hover, rgba(255, 255, 255, 0.06));
+}
+
+.composeButton {
+  appearance: none;
+  padding: 8px 16px;
+  background: var(--accent-primary, #4aa3ff);
+  color: #fff;
+  border: 0;
+  border-radius: var(--border-radius-input);
+  font-size: var(--font-body);
+  font-weight: var(--font-weight-active);
+  cursor: pointer;
+}
+
+.composeButton:disabled {
+  background: var(--bg-disabled, #555);
+  color: var(--text-disabled, #aaa);
+  cursor: not-allowed;
+}
+
+.composeButton:not(:disabled):hover {
+  filter: brightness(1.1);
+}
+
+.errorText {
+  font-size: var(--font-helper);
+  color: var(--text-error, #ff7676);
+  max-width: 320px;
+}
+
+.warnText {
+  font-size: var(--font-helper);
+  color: var(--warn, #f5b664);
+  max-width: 320px;
+}
+
+.zoomGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.zoomLabel {
+  font-size: var(--font-helper);
+  color: var(--text-secondary);
+}
+
+.zoomReadout {
+  font-size: var(--font-body);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+  text-align: right;
+}
+
+.zoomButton {
+  appearance: none;
+  padding: 4px 10px;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-input);
+  font-size: var(--font-body);
+  cursor: pointer;
+}
+
+.zoomButton:not(:disabled):hover {
+  background: var(--bg-hover, rgba(255, 255, 255, 0.06));
+}
+
+.zoomButton:disabled {
+  color: var(--text-disabled, #666);
+  cursor: not-allowed;
+}
+
+.zoomSlider {
+  width: 120px;
+}
+
+.seamSlider {
+  width: 140px;
+}
+
+.patchSlider {
+  width: 160px;
+}

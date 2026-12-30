@@ -1,0 +1,58 @@
+/* TilesPanel Layout — 3-Schritt-Wizard.
+ *
+ * Container ist immer ein Flex-Col mit Header (Stepper) + Toolbar +
+ * Workspace. Workspace-Inhalt variiert je nach Schritt:
+ *   - 'crop'    → ``canvasFull``  (CropCanvas in 1fr)
+ *   - 'grid'    → ``gridWorkspace`` (Sidebar 260px + GridEditor 1fr)
+ *   - 'preview' → ``previewMain``    (CompositionPreview in 1fr)
+ */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  height: 100%;
+  min-height: 0;
+}
+
+.canvasFull {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.gridWorkspace {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: var(--spacing-3);
+  flex: 1;
+  min-height: 0;
+}
+
+.gridSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  min-height: 0;
+  overflow: auto;
+}
+
+.gridMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.previewMain {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  /* Scrolling passiert im inneren ``.imgWrap`` der CompositionPreview;
+   * hier kein eigener Overflow, sonst doppelter Scrollbalken. */
+}
